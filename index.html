@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeNotes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="CodeNotes home"><span class="brand-mark">&lt;/&gt;</span><span>CodeNotes</span></a>
+    <nav class="main-nav">
+      <button class="nav-item active" data-view="all"><span class="nav-icon">⌂</span>All Notes</button>
+      <button class="nav-item" data-view="favorites"><span class="nav-icon">☆</span>Favorites</button>
+      <button class="nav-item" data-view="recent"><span class="nav-icon">◷</span>Recent</button>
+    </nav>
+    <div class="languages-heading"><span>Languages</span><button id="addLanguage" title="Add language">+</button></div>
+    <nav class="language-list" id="languageList"></nav>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+      <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search notes..." /><kbd>⌘ K</kbd></label>
+      <button class="primary-button" id="newNoteButton"><span>＋</span> New Note</button>
+    </header>
+
+    <section class="content">
+      <div class="heading-row">
+        <div><p class="eyebrow" id="eyebrow">Library</p><h1 id="pageTitle">All Notes</h1></div>
+        <select id="sortSelect" aria-label="Sort notes"><option value="updated">Last updated</option><option value="title">Title A–Z</option><option value="created">Newest</option></select>
+      </div>
+      <div class="note-grid" id="noteGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-icon">⌨</div><h2>No notes yet</h2><p>Create a note to start your coding knowledge base.</p>
+        <button class="primary-button" id="emptyNewButton">＋ Create Note</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="noteDialog">
+    <form id="noteForm">
+      <header class="dialog-header"><div><p class="eyebrow">Coding note</p><h2 id="dialogTitle">Create a note</h2></div><button type="button" class="icon-button" id="closeDialog">×</button></header>
+      <input type="hidden" id="noteId" />
+      <label>Title<input id="noteTitle" maxlength="80" required placeholder="e.g. Array methods" /></label>
+      <div class="form-row">
+        <label>Language<select id="noteLanguage" required></select></label>
+        <label>Category<input id="noteCategory" maxlength="40" placeholder="e.g. Functions" /></label>
+      </div>
+      <label>Notes<textarea id="noteContent" rows="5" required placeholder="Write an explanation, tips, or examples..."></textarea></label>
+      <label>Code snippet<textarea class="code-input" id="noteCode" rows="7" placeholder="Paste your code here..."></textarea></label>
+      <footer class="dialog-footer"><label class="favorite-label"><input type="checkbox" id="noteFavorite" /> <span>☆</span> Add to favorites</label><div><button type="button" class="secondary-button" id="cancelDialog">Cancel</button><button type="submit" class="primary-button">Save Note</button></div></footer>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
